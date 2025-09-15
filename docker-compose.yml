@@ -1,0 +1,39 @@
+services:
+  postgres:
+    image: postgres:15-alpine
+    container_name: postgres
+    ports:
+      - 5432:5432
+    environment:
+      - POSTGRES_USER=${POSTGRES_USER}
+      - POSTGRES_PASSWORD=${POSTGRES_PASSWORD}
+      - POSTGRES_DB=${POSTGRES_DB}
+    volumes:
+      - order_service_data:/var/lib/postgresql/data
+    networks:
+      - e_com_network
+
+  order_service:
+    build: .
+    container_name: order_service
+    ports:
+      - 3000:3000
+    depends_on:
+      - postgres
+    environment:
+      - POSTGRES_HOST=${POSTGRES_HOST}
+      - POSTGRES_USER=${POSTGRES_USER}
+      - POSTGRES_PASSWORD=${POSTGRES_PASSWORD}
+      - POSTGRES_DB=${POSTGRES_DB}
+    volumes:
+      - ./:/app # Mounts your local project directory => # ./dist:/usr/src/app/ for production
+      - /app/node_modules # An empty anonymous volume to "hide" the local node_modules
+    networks:
+      - e_com_network
+
+networks:
+  e_com_network:
+    external: true
+
+volumes:
+  order_service_data:
