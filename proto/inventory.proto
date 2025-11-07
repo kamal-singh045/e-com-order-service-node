@@ -1,0 +1,26 @@
+syntax = "proto3";
+
+package inventory;
+
+service InventoryService {
+  rpc GetUserCart (GetUserCartRequest) returns (GetUserCartResponse);
+  rpc ClearUserCart (ClearUserCartRequest) returns (ClearUserCartResponse);
+}
+
+message GetUserCartRequest {
+  string userId = 1;
+}
+
+message GetUserCartResponse {
+  float totalMrp = 1;
+  float totalPrice = 2;
+}
+
+message ClearUserCartRequest {
+  string userId = 1;
+}
+
+message ClearUserCartResponse {
+  bool success = 1;
+  string message = 2;
+}

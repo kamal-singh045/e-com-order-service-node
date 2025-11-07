@@ -1,0 +1,21 @@
+FROM node:18-alpine
+
+WORKDIR /app
+
+COPY package.json ./
+COPY yarn.lock ./
+
+COPY prisma ./prisma
+
+RUN yarn install
+
+RUN npx prisma generate
+
+# copy the rest of the application
+COPY . .
+
+# expose the port for express and grpc
+EXPOSE 8083 50051
+
+# with hot reloading
+CMD ["sh", "-c", "npx prisma db push && yarn start"]

@@ -2,16 +2,17 @@ FROM node:18-alpine
 
 WORKDIR /app
 
-COPY package*.json ./
+COPY package.json ./
+COPY yarn.lock ./
 
-RUN npm install
+RUN yarn install
 
 COPY . .
 
 # generate prisma client
 RUN npx prisma generate
 
-EXPOSE 3000
+# expose the port for express and grpc
+EXPOSE 3000 50051
 
-# CMD [ "npm", "run", "dev" ]
-CMD [ "sh", "-c", "npx prisma db push && npm run dev" ]
+CMD [ "yarn", "start" ]
