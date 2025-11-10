@@ -5,10 +5,10 @@ import orderServices from "../services/order.services.js";
 class OrderControllers {
   createOrder = async (req: Request, res: Response) => {
     const userId = req.headers[X_USER_ID] as string;
-    await orderServices.createOrder(userId);
-    res.status(201).json({ message: "Order is created Successfully" });
+    console.log({ userId });
+    const response = await orderServices.createOrder(userId);
+    res.status(201).json({ message: response });
   }
 }
 
 export default new OrderControllers();
-

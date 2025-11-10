@@ -1,7 +1,8 @@
 import * as grpc from "@grpc/grpc-js";
 import * as protoLoader from "@grpc/proto-loader";
-import path, { resolve } from "path";
+import path from "path";
 import env from "../env.js";
+import { IClearCartGrpcResponse, IGetCartGrpcResponse } from "../../interfaces/order.interface.js";
 
 // Path to your proto file
 const PROTO_PATH = path.resolve(__dirname, "../../../proto/inventory.proto");
@@ -25,7 +26,7 @@ const inventoryGrpcClient = new inventoryProto.InventoryService(
 
 // Define client-side helper methods
 export const inventoryGrpcClientWrapper = {
-  getUserCart: async (userId: string) => {
+  getUserCart: async (userId: string): Promise<IGetCartGrpcResponse> => {
     console.log("GRPC: calling user cart");
     return new Promise((resolve, reject) => {
       inventoryGrpcClient.GetUserCart({ userId }, (error: any, response: any) => {
@@ -38,7 +39,7 @@ export const inventoryGrpcClientWrapper = {
       })
     })
   },
-  clearUserCart: async (userId: string) => {
+  clearUserCart: async (userId: string): Promise<IClearCartGrpcResponse> => {
     console.log("GRPC: clearing user cart after placing order");
     return new Promise((resolve, reject) => {
       inventoryGrpcClient.ClearUserCart({ userId }, (error: any, response: any) => {

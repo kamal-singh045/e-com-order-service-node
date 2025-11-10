@@ -15,22 +15,22 @@ datasource db {
 
 model Order {
   id String @id @default(uuid())
-  products Product[]
+  userId String
+  products OrderProduct[]
   totalMrp Float
   totalPrice Float
 
   @@map("order")
 }
 
-model Product {
+model OrderProduct {
   id String @id @default(uuid())
   orderId Order @relation(fields: [id], references: [id])
-  inventoryId String
+  productId String
   name String
   mrp Float
-  price Float
+  discount Float
   quantity Int
-  totalPrice Float
 
-  @@map("product")
+  @@map("order_product")
 }
