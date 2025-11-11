@@ -7,12 +7,13 @@ const ErrorHandler = (
   res: Response,
   next: NextFunction
 ) => {
-  if (error instanceof CustomError) {
-    return res.status(error.status).json({ message: error.message });
-  }
   // Log unexpected errors
-  console.log("Unexpected error", error);
-  return res.status(500).json({ message: "Internal Server Error" });
+  console.error(error);
+  if (error instanceof CustomError) {
+    return res.status(error.status).json({ success: false, message: error.message });
+  }
+
+  return res.status(500).json({ success: false, message: "Internal Server Error" });
 }
 
 export default ErrorHandler;

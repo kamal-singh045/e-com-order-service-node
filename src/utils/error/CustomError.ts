@@ -5,6 +5,10 @@ class CustomError extends Error {
     super(message);
     this.message = message;
     this.status = status;
+
+    // Restore prototype chain (important for instanceof checks)
+    Object.setPrototypeOf(this, new.target.prototype);
+    Error.captureStackTrace(this);
   }
 }
 

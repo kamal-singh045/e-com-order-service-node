@@ -13,24 +13,55 @@ datasource db {
   url      = env("DATABASE_URL")
 }
 
+enum PaymentStatus {
+  PENDING
+  PAID
+}
+
+enum PaymentType {
+  CASH
+  UPI
+  CARD
+}
+
+enum OrderStatus {
+  PENDING
+  PREPARING
+  SHIPPED
+  OUT_FOR_DELIVERY
+  DELIVERED
+}
+
 model Order {
   id String @id @default(uuid())
-  userId String
+  userId String @map("user_id")
   products OrderProduct[]
-  totalMrp Float
-  totalPrice Float
+  totalMrp Float @map("total_mrp")
+  totalPrice Float @map("total_price")
+
+  orderStatus OrderStatus @default(PENDING) @map("order_status")
+  paymentStatus PaymentStatus @default(PENDING) @map("payment_status")
+  paymentType PaymentType? @map("payment_type")
+
+  deliveredAt DateTime? @map("delivered_at")
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
 
   @@map("order")
 }
 
 model OrderProduct {
   id String @id @default(uuid())
-  orderId Order @relation(fields: [id], references: [id])
-  productId String
+  orderId String @map("order_id")
+  order Order @relation(fields: [orderId], references: [id])
+  productId String @map("product_id")
+
+  // snapshot fields
   name String
   mrp Float
   discount Float
   quantity Int
+  imageUrl String? @map("image_url")
 
   @@map("order_product")
 }

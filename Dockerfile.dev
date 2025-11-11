@@ -18,4 +18,4 @@ COPY . .
 EXPOSE 8083 50051
 
 # with hot reloading
-CMD ["sh", "-c", "npx prisma db push && yarn start"]
+CMD ["sh", "-c", "npx prisma db push && yarn dev"]

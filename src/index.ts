@@ -2,6 +2,7 @@ import express from "express";
 import orderRoutes from "./routes/order.routes.js";
 import healthRoutes from "./routes/health.routes.js";
 import ErrorHandler from "./utils/error/ErrorHandler.js";
+import env from "./utils/env.js";
 
 const app = express();
 
@@ -12,6 +13,6 @@ app.use("/health", healthRoutes);
 
 app.use(ErrorHandler);
 
-app.listen(8083, () => {
-  console.log("Server is running on port: 8083");
+app.listen(env.PORT, () => {
+  console.log(`Server is running on port: ${env.PORT}`);
 });

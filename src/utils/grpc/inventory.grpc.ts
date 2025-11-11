@@ -51,5 +51,5 @@ export const inventoryGrpcClientWrapper = {
         resolve(response);
       })
     })
-  }
+  },
 }
